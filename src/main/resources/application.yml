@@ -3,14 +3,14 @@ server:
 
 spring:
   datasource:
-    url: jdbc:sqlserver://localhost:1433;databaseName=model;encrypt=true;trustServerCertificate=true
+    url: jdbc:sqlserver://localhost:1433;databaseName=MyBackendDB;encrypt=true;trustServerCertificate=true
     username: sa
     password: Admin12345
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
   jpa:
     database-platform: org.hibernate.dialect.SQLServerDialect
     hibernate:
-      ddl-auto: validate  # Puede ser 'create', 'update', 'validate' o 'none'
+      ddl-auto: update  # Puede ser 'create', 'update', 'validate' o 'none'
     show-sql: true        # true/false para ver las consultas SQL en consola
   jackson:
     serialization:

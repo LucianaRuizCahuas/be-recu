@@ -10,7 +10,7 @@ import java.util.Optional;
 
 @CrossOrigin(origins = "*")
 @RestController
-@RequestMapping("/v1/api/customer")   // http://localhost:8086/v1/api/customer
+@RequestMapping("/v1/api/customer") // http://localhost:8086/v1/api/customer
 public class CustomerRest {
 
     private final CustomerService customerService;
@@ -39,26 +39,38 @@ public class CustomerRest {
     }
 
     // Crear
-    @PostMapping("/save")
+    // Endpoint: POST http://localhost:8086/v1/api/customer/save
+    @PostMapping("/save") 
     public Customer save(@RequestBody Customer customer) {
         return customerService.save(customer);
     }
 
     // Actualizar
-    @PutMapping("/update")
+    // Endpoint: PUT http://localhost:8086/v1/api/customer/update
+    // El objeto Customer debe incluir el ID.
+    @PutMapping("/update") 
     public Customer update(@RequestBody Customer customer) {
         return customerService.update(customer);
     }
 
-    // Eliminar (cambia estado a "I")
-    @PatchMapping("/delete/{id}")
+    // Desactivar (Eliminado Lógico)
+    // Endpoint: PATCH http://localhost:8086/v1/api/customer/delete/{id}
+    @PatchMapping("/delete/{id}") 
     public void delete(@PathVariable Integer id) {
         customerService.delete(id);
     }
 
-    // Restaurar (cambia estado a "A")
+    // Restaurar
+    // Endpoint: PATCH http://localhost:8086/v1/api/customer/restore/{id}
     @PatchMapping("/restore/{id}")
     public void restore(@PathVariable Integer id) {
         customerService.restore(id);
     }
+    
+    // 🗑️ BORRADO FÍSICO (NUEVO MÉTODO)
+   // Endpoint: DELETE http://localhost:8086/v1/api/customer/delete-permanently/{id}
+@DeleteMapping("/delete-permanently/{id}")
+public void deletePermanently(@PathVariable Integer id) {
+    customerService.deletePermanently(id); 
+}
 }
