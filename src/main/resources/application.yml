@@ -2,15 +2,12 @@ server:
   port: ${PORT:8086}  # Valor por defecto si PORT no está configurado
   url: ${SERVER_URL:http://localhost:8086}  # Valor por defecto si SERVER_URL no está configurado
 
-
-
-
 spring:
   datasource:
-    url: ${DB_URL}  ## Cambiar "model" por tu base de datos
-    username: ${DB_USERNAME}          ## Cambiar por tu usuario
-    password: ${DB_PASSWORD}  ## Cambiar por tu contraseña
-    driver-class-name: ${DB_DRIVER}
+    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=model;encrypt=true;trustServerCertificate=true}  ## Cambiar "model" por tu base de datos
+    username: ${DB_USERNAME:sa}          ## Cambiar por tu usuario
+    password: ${DB_PASSWORD:Admin12345}  ## Cambiar por tu contraseña
+    driver-class-name: ${DB_DRIVER:com.microsoft.sqlserver.jdbc.SQLServerDriver}
   jpa:
     database-platform: org.hibernate.dialect.SQLServerDialect
     hibernate:
