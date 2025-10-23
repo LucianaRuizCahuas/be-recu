@@ -1,12 +1,16 @@
 server:
-  port: 8086
+  port: ${PORT:8086}  # Valor por defecto si PORT no está configurado
+  url: ${SERVER_URL:http://localhost:8086}  # Valor por defecto si SERVER_URL no está configurado
+
+
+
 
 spring:
   datasource:
-    url: jdbc:sqlserver://localhost:1433;databaseName=MyBackendDB;encrypt=true;trustServerCertificate=true
-    username: sa
-    password: Admin12345
-    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    url: ${DB_URL}  ## Cambiar "model" por tu base de datos
+    username: ${DB_USERNAME}          ## Cambiar por tu usuario
+    password: ${DB_PASSWORD}  ## Cambiar por tu contraseña
+    driver-class-name: ${DB_DRIVER}
   jpa:
     database-platform: org.hibernate.dialect.SQLServerDialect
     hibernate:
@@ -15,3 +19,21 @@ spring:
   jackson:
     serialization:
       indent-output: true   # ✅ Activa el JSON bonito
+
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html # Ruta para acceder a Swagger UI: http://localhost:8086/swagger-ui.html
+
+
+#spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=model;encrypt=true;trustServerCertificate=true
+#spring.datasource.username=sa            
+#spring.datasource.password=Admin12345
+# url: jdbc:sqlserver://localhost:1433;databaseName=model;encrypt=true;trustServerCertificate=true
+    #username: sa
+    #password: Admin12345
+    #driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver

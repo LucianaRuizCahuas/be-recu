@@ -67,10 +67,5 @@ public class CustomerRest {
         customerService.restore(id);
     }
     
-    // 🗑️ BORRADO FÍSICO (NUEVO MÉTODO)
-   // Endpoint: DELETE http://localhost:8086/v1/api/customer/delete-permanently/{id}
-@DeleteMapping("/delete-permanently/{id}")
-public void deletePermanently(@PathVariable Integer id) {
-    customerService.deletePermanently(id); 
-}
+    
 }
