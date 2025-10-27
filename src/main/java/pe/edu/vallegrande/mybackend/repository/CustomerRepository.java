@@ -7,8 +7,8 @@ import java.util.List;
 public interface CustomerRepository extends JpaRepository<Customer, Integer> {
 
     // Buscar por número de documento
-    Customer findByNroDocument(String nroDocument);
+    Customer findByDocumentNumber(String documentNumber);
 
     // Buscar por estado
-    List<Customer> findByEstado(String estado);
+    List<Customer> findByState(String state);
 }

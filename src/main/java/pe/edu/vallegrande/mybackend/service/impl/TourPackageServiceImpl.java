@@ -14,68 +14,66 @@ import java.util.Optional;
 @Service
 public class TourPackageServiceImpl implements TourPackageService {
 
-    // ✅ Inyección del repository
-    private final TourPackageRepository tourPackageRepository;
+    private final TourPackageRepository repository;
 
     @Autowired
-    public TourPackageServiceImpl(TourPackageRepository tourPackageRepository) {
-        this.tourPackageRepository = tourPackageRepository;
+    public TourPackageServiceImpl(TourPackageRepository repository) {
+        this.repository = repository;
     }
 
-    // 🛠️🔍 Implementación del método Listar Todos
+    // 🔍 Listar todos
     @Override
     public List<TourPackage> findAll() {
         log.info("Listando todos los paquetes turísticos");
-        return tourPackageRepository.findAll();
+        return repository.findAll();
     }
 
-    // 🛠️🔍 Implementación del método Listar por Estado
+    // 🔍 Listar por estado
     @Override
     public List<TourPackage> findByState(String state) {
         log.info("Listando paquetes turísticos por estado: {}", state);
-        return tourPackageRepository.findByState(state);
+        return repository.findByState(state);
     }
 
-    // 🛠️🔍 Implementación del método Listar por ID
+    // 🔍 Buscar por ID
     @Override
     public Optional<TourPackage> findById(Long id) {
         log.info("Buscando paquete turístico por ID: {}", id);
-        return tourPackageRepository.findById(id);
+        return repository.findById(id);
     }
 
-    // 🛠️✅ Implementación del método Registrar
+    // ✅ Crear
     @Override
     public TourPackage save(TourPackage tourPackage) {
         log.info("Registrando paquete turístico: {}", tourPackage);
         tourPackage.setState("A");
-        return tourPackageRepository.save(tourPackage);
+        return repository.save(tourPackage);
     }
 
-    // 🛠️✏️ Implementación del método Actualizar
+    // ✏️ Actualizar
     @Override
     public TourPackage update(TourPackage tourPackage) {
-        log.info("Editando paquete turístico: {}", tourPackage);
-        tourPackage.setState("A");
-        return tourPackageRepository.save(tourPackage);
+        log.info("Actualizando paquete turístico: {}", tourPackage);
+        return repository.save(tourPackage);
     }
 
-    // 🛠️❌ Implementación del método Eliminar (Cambio de Estado) por ID
+    // ❌ Eliminar lógico
     @Override
     public TourPackage delete(Long id) {
-        log.info("Eliminando paquete turístico con ID: {}", id);
-        TourPackage tourPackage = tourPackageRepository.findById(id)
+        log.info("Eliminando (lógicamente) paquete con ID: {}", id);
+        TourPackage pkg = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("TourPackage not found"));
-        tourPackage.setState("I");
-        return tourPackageRepository.save(tourPackage);
+        pkg.setState("I");
+        return repository.save(pkg);
     }
 
-    // 🛠️♻️ Implementación del método Restaurar (Cambio de Estado) por ID
+    // ♻️ Restaurar lógico
     @Override
     public TourPackage restore(Long id) {
-        log.info("Restaurando paquete turístico con ID: {}", id);
-        TourPackage tourPackage = tourPackageRepository.findById(id)
+        log.info("Restaurando paquete con ID: {}", id);
+        TourPackage pkg = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("TourPackage not found"));
-        tourPackage.setState("A");
-        return tourPackageRepository.save(tourPackage);
+        pkg.setState("A");
+        return repository.save(pkg);
     }
 }

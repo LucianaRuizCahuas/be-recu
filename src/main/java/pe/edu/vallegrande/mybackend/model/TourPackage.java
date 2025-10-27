@@ -7,25 +7,22 @@ import java.time.LocalDate;
 
 @Entity
 @Data
-@Table(name = "tour_package")  // ✅ Nombre exacto de la tabla en SQL Server
+@Table(name = "tour_package")  // 🗄️ Debe coincidir con el nombre de la tabla SQL
 public class TourPackage {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)  // ✅ Generación automática del ID
-    @Column(name = "tour_package_id")  // 🗄️ Nombre correcto en la BD
-    private Long id;                   // ☕ Atributo en Java
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id") // ✅ Coincide con la BD
+    private Long id;
 
     @Column(name = "package_name", nullable = false, length = 100)
     private String packageName;
 
-    @Column(name = "description")  // ✅ Nombre correcto en la BD
-    private String description;
+    @Column(name = "descripcion") // ✅ Nombre exacto en la BD
+    private String descripcion;
 
-    @Column(name = "price", nullable = false, precision = 10, scale = 2)
+    @Column(name = "price", nullable = false)
     private BigDecimal price;
-
-    @Column(name = "duration_days", nullable = false)
-    private Integer durationDays;
 
     @Column(name = "start_date", nullable = false)
     private LocalDate startDate;
@@ -33,7 +30,12 @@ public class TourPackage {
     @Column(name = "end_date", nullable = false)
     private LocalDate endDate;
 
+    @Column(columnDefinition = "CHAR(6)")
+    private String ubigeoCode;  // 🔗 FK: Ubigeo(code)
+
+    @Column(name = "driver_id")
+    private Integer driverId;   // 🔗 FK: Driver(id)
+
     @Column(name = "state", length = 1, nullable = false)
     private String state;
-
 }

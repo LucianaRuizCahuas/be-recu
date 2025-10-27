@@ -30,34 +30,48 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public List<Customer> findByEstado(String estado) {
-        return customerRepository.findByEstado(estado);
+    public List<Customer> findByState(String state) {
+        return customerRepository.findByState(state);
     }
 
     @Override
     public Customer save(Customer customer) {
-        customer.setEstado("A"); // siempre se crea como Activo
+        customer.setState("A"); // Activo por defecto
+        customer.setIsVerified(false); // no verificado por defecto
         return customerRepository.save(customer);
     }
 
     @Override
     public Customer update(Customer customer) {
-        return customerRepository.save(customer);
+        return customerRepository.findById(customer.getId())
+                .map(existing -> {
+                    existing.setFirstName(customer.getFirstName());
+                    existing.setLastName(customer.getLastName());
+                    existing.setDocumentType(customer.getDocumentType());
+                    existing.setDocumentNumber(customer.getDocumentNumber());
+                    existing.setPhone(customer.getPhone());
+                    existing.setEmail(customer.getEmail());
+                    existing.setBirthDate(customer.getBirthDate());
+                    existing.setIsVerified(customer.getIsVerified());
+                    existing.setState(customer.getState());
+                    return customerRepository.save(existing);
+                })
+                .orElseThrow(() -> new RuntimeException("Customer not found with id " + customer.getId()));
     }
 
     @Override
-    public void delete(Integer id) {
-        customerRepository.findById(id).ifPresent(c -> {
-            c.setEstado("I");
-            customerRepository.save(c);
-        });
+    public Customer delete(Integer id) {
+        return customerRepository.findById(id).map(customer -> {
+            customer.setState("I");
+            return customerRepository.save(customer);
+        }).orElseThrow(() -> new RuntimeException("Customer no encontrado"));
     }
 
     @Override
-    public void restore(Integer id) {
-        customerRepository.findById(id).ifPresent(c -> {
-            c.setEstado("A");
-            customerRepository.save(c);
-        });
+    public Customer restore(Integer id) {
+        return customerRepository.findById(id).map(customer -> {
+            customer.setState("A");
+            return customerRepository.save(customer);
+        }).orElseThrow(() -> new RuntimeException("Customer no encontrado"));
     }
 }

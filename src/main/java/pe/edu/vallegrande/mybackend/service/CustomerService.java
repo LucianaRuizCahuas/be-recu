@@ -10,13 +10,13 @@ public interface CustomerService {
 
     Optional<Customer> findById(Integer id);
 
-    List<Customer> findByEstado(String estado);
+    List<Customer> findByState(String state);
 
     Customer save(Customer customer);
 
     Customer update(Customer customer);
 
-    void delete(Integer id);
+    Customer delete(Integer id);
 
-    void restore(Integer id);
+    Customer restore(Integer id);
 }

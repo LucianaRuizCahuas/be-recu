@@ -4,16 +4,17 @@ server:
 
 spring:
   datasource:
-    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=model;encrypt=true;trustServerCertificate=true}  ## Cambiar "model" por tu base de datos
+    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=AngomaTours;encrypt=true;trustServerCertificate=true}  ## Cambiar "model" por tu base de datos
     username: ${DB_USERNAME:sa}          ## Cambiar por tu usuario
-    password: ${DB_PASSWORD:Admin12345}  ## Cambiar por tu contraseña
+    password: ${DB_PASSWORD:Angoma12345}  ## Cambiar por tu contraseña
     driver-class-name: ${DB_DRIVER:com.microsoft.sqlserver.jdbc.SQLServerDriver}
   jpa:
     database-platform: org.hibernate.dialect.SQLServerDialect
     hibernate:
-      ddl-auto: update  # Puede ser 'create', 'update', 'validate' o 'none'
+      ddl-auto: validate  # Puede ser 'create', 'update', 'validate' o 'none'
     show-sql: true        # true/false para ver las consultas SQL en consola
   jackson:
+    # Añadir configuración de salida
     serialization:
       indent-output: true   # ✅ Activa el JSON bonito
 

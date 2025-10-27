@@ -6,25 +6,24 @@ import java.util.Optional;
 
 public interface TourPackageService {
 
-    // ⚙️🔍 Definir método Listar Todos
+    // 🔍 Listar todos
     List<TourPackage> findAll();
 
-    // ⚙️🔍 Definir método Listar por Estado
+    // 🔍 Listar por estado
     List<TourPackage> findByState(String state);
 
-    // ⚙️🔍 Definir método Listar por ID
+    // 🔍 Buscar por ID
     Optional<TourPackage> findById(Long id);
 
-    // ⚙️✅ Definir método Registrar
+    // ✅ Crear
     TourPackage save(TourPackage tourPackage);
 
-    // ⚙️✏️ Definir método Actualizar
+    // ✏️ Actualizar
     TourPackage update(TourPackage tourPackage);
 
-    // ⚙️❌ Definir método Eliminar (Cambio de Estado) por ID
+    // ❌ Eliminar lógico
     TourPackage delete(Long id);
 
-    // ⚙️♻️ Definir método Restaurar (Cambio de Estado) por ID
+    // ♻️ Restaurar lógico
     TourPackage restore(Long id);
-
 }
