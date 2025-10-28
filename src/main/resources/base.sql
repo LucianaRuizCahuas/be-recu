@@ -6,6 +6,7 @@ GO
 ALTER DATABASE AngomaTours SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
 DROP DATABASE AngomaTours;
 
+
 -- ============================================================
 --  CREACIÓN DE LA BASE DE DATOS
 -- ============================================================
@@ -15,19 +16,6 @@ GO
 USE AngomaTours;
 GO
 
--- Listar todas las tablas
-SELECT 
-    s.name AS SchemaName,
-    t.name AS TableName,
-    t.create_date,
-    t.modify_date
-FROM sys.tables t
-INNER JOIN sys.schemas s ON t.schema_id = s.schema_id
-ORDER BY s.name, t.name;
-
-
--- Base de datos en uso 
-SELECT DB_NAME() AS BaseDeDatos_Actual;
 
 -- ============================================================
 -- 1. TABLAS MAESTRAS (CON MEJORAS DE NORMALIZACIÓN Y TIPOS DE DATOS)
@@ -155,40 +143,76 @@ CREATE TABLE booking_detail (
 INSERT INTO ubigeo (code, departament, province, district) VALUES
 ('010101','Lima','Lima','Miraflores'),
 ('010102','Lima','Lima','San Isidro'),
+('010103','Lima','Callao','Callao'),
 ('020101','Cusco','Cusco','Cusco'),
 ('020102','Cusco','Urubamba','Ollantaytambo'),
-('030101','Arequipa','Arequipa','Cayma');
+('030101','Arequipa','Arequipa','Cayma'),
+('030102','Arequipa','Arequipa','Yanahuara'),
+('040101','Piura','Piura','Piura'),
+('050101','Ica','Ica','Nazca'),
+('060101','Puno','Puno','Juliaca');
 
 -- INSERTS EN DRIVER
 INSERT INTO driver (first_name, last_name, license_number, phone_number, document_number) VALUES
 ('Juan','Perez','LIC123','987654321','12345678'),
 ('Maria','Lopez','LIC124','987654322','12345679'),
-('Carlos','Gomez','LIC125','987654323','12345680');
+('Carlos','Gomez','LIC125','987654323','12345680'),
+('Pedro','Vargas','LIC126','987654324','12345681'),
+('Lucia','Fernandez','LIC127','987654325','12345682'),
+('Andres','Ramirez','LIC128','987654326','12345683'),
+('Sofia','Torres','LIC129','987654327','12345684'),
+('Jorge','Paredes','LIC130','987654328','12345685'),
+('Diana','Salas','LIC131','987654329','12345686'),
+('Fernando','Mejia','LIC132','987654330','12345687');
 
 -- INSERTS EN CUSTOMER
 INSERT INTO customer (first_name, last_name, document_type, document_number, phone, email, birth_date, is_verified) VALUES
 ('Luis','Martinez','DNI','87654321','987654321','luis@mail.com','1990-05-12',1),
 ('Ana','Ramirez','DNI','87654322','987654322','ana@mail.com','1985-11-23',1),
 ('Pedro','Gonzalez','PAS','P1234567','987654323','pedro@mail.com','1995-03-05',0),
-('Carla','Sanchez','CE','C1234567','987654324','carla@mail.com','2000-01-15',0);
+('Carla','Sanchez','CE','C1234567','987654324','carla@mail.com','2000-01-15',0),
+('Mario','Diaz','DNI','87654323','987654325','mario@mail.com','1992-02-20',1),
+('Julia','Cortez','DNI','87654324','987654326','julia@mail.com','1991-09-09',1),
+('Andres','Flores','PAS','P9876543','987654327','andres@mail.com','1988-07-07',0),
+('Paula','Medina','DNI','87654325','987654328','paula@mail.com','1999-10-10',1),
+('Ricardo','Salazar','CE','C8765432','987654329','ricardo@mail.com','1987-03-12',1),
+('Lucero','Jimenez','DNI','87654326','987654330','lucero@mail.com','1993-04-18',1);
 
 -- INSERTS EN TOUR_PACKAGE
 INSERT INTO tour_package (package_name, descripcion, price, start_date, end_date, ubigeo_code, driver_id) VALUES
 ('Tour Lima Full','Recorrido completo por Lima',250.00,'2025-11-01','2025-11-05','010101',1),
-('Cusco Magico','Tour por Cusco y Machu Picchu',500.00,'2025-12-10','2025-12-15','020101',2),
-('Ollantaytambo Express','Excursion corta a Ollantaytambo',150.00,'2025-10-30','2025-11-01','020102',3);
+('Cusco Mágico','Tour por Cusco y Machu Picchu',500.00,'2025-12-10','2025-12-15','020101',2),
+('Ollantaytambo Express','Excursión corta a Ollantaytambo',150.00,'2025-10-30','2025-11-01','020102',3),
+('Arequipa Colonial','City Tour por Arequipa y alrededores',300.00,'2025-11-15','2025-11-18','030101',4),
+('Nazca Aéreo','Vuelo sobre las Líneas de Nazca',400.00,'2025-12-01','2025-12-02','050101',5),
+('Puno Lago Titicaca','Tour por las Islas Uros y Taquile',350.00,'2025-12-05','2025-12-07','060101',6),
+('Callao Histórico','Tour marítimo y Castillo Real Felipe',180.00,'2025-11-10','2025-11-11','010103',7),
+('Piura Sol y Playa','Tour por Máncora y Vichayito',600.00,'2025-11-20','2025-11-25','040101',8),
+('Cusco Aventurero','Trekking por el Valle Sagrado',550.00,'2025-12-18','2025-12-23','020101',9),
+('Arequipa Gastronómico','Experiencia culinaria en Arequipa',320.00,'2025-11-25','2025-11-28','030102',10);
 
 -- INSERTS EN ITINERARY
 INSERT INTO itinerary (day_number, tour_package_id) VALUES
-(1,1),(2,1),(1,2),(2,2),(1,3);
+(1,1),(2,1),
+(1,2),(2,2),
+(1,3),
+(1,4),(2,4),
+(1,5),
+(1,6),
+(1,7);
 
 -- INSERTS EN ITINERARY_DETAIL
 INSERT INTO itinerary_detail (activity_description, start_time, end_time, itinerary_id, ubigeo_code) VALUES
 ('Visita al Parque Kennedy','09:00','12:00',1,'010101'),
-('Almuerzo en centro historico','12:30','14:00',1,'010102'),
+('Almuerzo en Centro Histórico','12:30','14:00',1,'010102'),
 ('Tour por Plaza de Armas','15:00','18:00',2,'010101'),
 ('Machu Picchu tour guiado','06:00','13:00',3,'020101'),
-('Valle Sagrado','14:00','18:00',3,'020102');
+('Valle Sagrado de los Incas','14:00','18:00',3,'020102'),
+('City Tour Arequipa','09:00','13:00',6,'030101'),
+('Tour gastronómico Arequipa','14:00','17:00',7,'030102'),
+('Vuelo sobre las líneas de Nazca','07:00','08:00',8,'050101'),
+('Tour Lago Titicaca','08:00','16:00',9,'060101'),
+('Castillo Real Felipe','09:00','12:00',10,'010103');
 
 -- INSERTS EN BOOKING
 INSERT INTO booking (customer_id, tour_package_id, booking_date, booking_type, total_amount, status, is_paid) VALUES
@@ -196,33 +220,35 @@ INSERT INTO booking (customer_id, tour_package_id, booking_date, booking_type, t
 (2,2,'2025-10-21','V',500.00,'P',0),
 (3,3,'2025-10-22','P',150.00,'R',0),
 (4,1,'2025-10-23','P',250.00,'C',1),
-(1,2,'2025-10-24','V',500.00,'P',0);
+(1,2,'2025-10-24','V',500.00,'P',0),
+(5,4,'2025-10-25','P',300.00,'C',1),
+(6,5,'2025-10-26','V',400.00,'C',1),
+(7,6,'2025-10-27','P',350.00,'P',0),
+(8,7,'2025-10-28','V',180.00,'C',1),
+(9,8,'2025-10-29','P',600.00,'P',0);
 
 -- INSERTS EN PAYMENT
 INSERT INTO payment (booking_id, amount, payment_date, payment_method, status) VALUES
 (1,250.00,'2025-10-20','Tarjeta','C'),
-(4,250.00,'2025-10-23','Efectivo','C');
+(2,500.00,'2025-10-21','Transferencia','C'),
+(4,250.00,'2025-10-23','Efectivo','C'),
+(5,500.00,'2025-10-24','Tarjeta','P'),
+(6,300.00,'2025-10-25','Efectivo','C'),
+(7,400.00,'2025-10-26','Yape','C'),
+(8,350.00,'2025-10-27','Tarjeta','P'),
+(9,180.00,'2025-10-28','Efectivo','C'),
+(10,600.00,'2025-10-29','Tarjeta','P'),
+(3,150.00,'2025-10-22','Transferencia','A');
 
 -- INSERTS EN BOOKING_DETAIL
 INSERT INTO booking_detail (booking_id, quantity, unit_price, service_extra) VALUES
 (1,2,125.00,'Almuerzo incluido'),
 (2,1,500.00,'Tour guiado'),
 (4,2,125.00,'Almuerzo incluido'),
-(5,1,500.00,'Traslado aeropuerto');
-
-
-SELECT * FROM customer;
-
--Eliminar tablas
-EXEC sp_msforeachtable "ALTER TABLE ? NOCHECK CONSTRAINT ALL";
-DROP TABLE IF EXISTS booking_detail;
-DROP TABLE IF EXISTS payment;
-DROP TABLE IF EXISTS booking;
-DROP TABLE IF EXISTS itinerary_detail;
-DROP TABLE IF EXISTS itinerary;
-DROP TABLE IF EXISTS tour_package;
-DROP TABLE IF EXISTS customer;
-DROP TABLE IF EXISTS driver;
-DROP TABLE IF EXISTS ubigeo;
-
-
+(5,1,500.00,'Traslado aeropuerto'),
+(6,3,100.00,'Souvenir de cortesía'),
+(7,2,150.00,'Descuento por grupo'),
+(8,4,87.50,'Incluye entradas'),
+(9,1,350.00,'Guía personalizado'),
+(10,2,300.00,'Hospedaje incluido'),
+(3,1,150.00,'Tour básico');
