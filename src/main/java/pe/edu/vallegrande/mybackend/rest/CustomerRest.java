@@ -82,4 +82,13 @@ public class CustomerRest {
         Customer restoredCustomer = customerService.restore(id);
         return ResponseEntity.ok(restoredCustomer);
     }
+
+    // 🗑️ ELIMINACIÓN FÍSICA (Hard Delete) - AGREGADO
+    @DeleteMapping("/{id}")
+    @Operation(summary = "DELETE | ELIMINACIÓN FÍSICA", description = "Elimina permanentemente un cliente por ID.")
+    public ResponseEntity<Void> deletePermanently(@PathVariable Integer id) {
+        customerService.deletePermanently(id);
+        // Retorna 204 No Content, que indica éxito sin cuerpo de respuesta
+        return ResponseEntity.noContent().build(); 
+    }
 }

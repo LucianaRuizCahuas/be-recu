@@ -6,7 +6,7 @@ spring:
   datasource:
     url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=AngomaTours;encrypt=true;trustServerCertificate=true}  ## Cambiar "model" por tu base de datos
     username: ${DB_USERNAME:sa}          ## Cambiar por tu usuario
-    password: ${DB_PASSWORD:Angoma12345}  ## Cambiar por tu contraseña
+    password: ${DB_PASSWORD:YourStrongPassword!2024}  ## Cambiar por tu contraseña
     driver-class-name: ${DB_DRIVER:com.microsoft.sqlserver.jdbc.SQLServerDriver}
   jpa:
     database-platform: org.hibernate.dialect.SQLServerDialect

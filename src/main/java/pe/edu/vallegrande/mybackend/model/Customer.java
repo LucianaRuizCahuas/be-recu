@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 @Entity
 @Data
 @Table(name = "customer") // nombre exacto de la tabla en SQL Server
@@ -35,6 +37,7 @@ public class Customer {
 
     @CreationTimestamp
     @Column(name = "fecha_registro", updatable = false)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss") // Formato deseado: año-mes-día hora:minuto:segundo
     private LocalDateTime fechaRegistro;
 
     @Column(name = "birth_date")
@@ -42,7 +45,23 @@ public class Customer {
 
     @Column(name = "is_verified", nullable = false)
     private Boolean isVerified = false;
+    
 
     @Column(name = "state", nullable = false, length = 1)
     private String state = "A"; // A = Activo, I = Inactivo
+
+    // ✅ MODIFICADO: Aplicar formato de visualización a fecha_edicion
+    @Column(name = "fecha_edicion")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime fechaEdicion;
+    
+    // ✅ MODIFICADO: Aplicar formato de visualización a fecha_eliminacion
+    @Column(name = "fecha_eliminacion")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime fechaEliminacion;
+    
+    // ✅ MODIFICADO: Aplicar formato de visualización a fecha_restauracion
+    @Column(name = "fecha_restauracion")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime fechaRestauracion;
 }

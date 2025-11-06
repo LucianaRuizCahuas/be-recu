@@ -19,4 +19,6 @@ public interface CustomerService {
     Customer delete(Integer id);
 
     Customer restore(Integer id);
+
+    void deletePermanently(Integer id);
 }
