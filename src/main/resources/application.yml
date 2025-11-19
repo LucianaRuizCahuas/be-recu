@@ -11,7 +11,7 @@ spring:
   jpa:
     database-platform: org.hibernate.dialect.SQLServerDialect
     hibernate:
-      ddl-auto: validate  # Puede ser 'create', 'update', 'validate' o 'none'
+      ddl-auto: validate  # Puede ser 'create', 'update', 'validate' o 'nnone'
     show-sql: true        # true/false para ver las consultas SQL en consola
   jackson:
     # Añadir configuración de salida

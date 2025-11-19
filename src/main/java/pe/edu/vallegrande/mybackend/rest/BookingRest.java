@@ -14,7 +14,7 @@ import java.util.Optional; // Necesario para Buscar por ID
 @CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/v1/api/booking") 
-@Tag(name = "Booking API", description = "API for Booking transactions and management")
+@Tag(name = "Booking API", description = "API para transacciones y gestión de reservas")
 public class BookingRest {
     
     private final BookingService bookingService;

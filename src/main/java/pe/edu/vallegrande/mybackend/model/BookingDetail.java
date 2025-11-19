@@ -3,7 +3,8 @@ package pe.edu.vallegrande.mybackend.model;
 import lombok.Data;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
-import com.fasterxml.jackson.annotation.JsonIgnore; // Importación necesaria
+import com.fasterxml.jackson.annotation.JsonIgnore; 
+// Asegúrate de que todas las importaciones necesarias estén al inicio, incluyendo lombok.
 
 @Entity
 @Data
@@ -20,10 +21,14 @@ public class BookingDetail {
     @Column(name = "unit_price", nullable = false, precision = 10, scale = 2)
     private BigDecimal unitPrice;
 
+    // ✅ AGREGADO: Campo subTotal para mapear la columna que creaste en SQL Server
+    @Column(name = "sub_total", nullable = false, precision = 10, scale = 2)
+    private BigDecimal subTotal; 
+
     @Column(name = "service_extra", columnDefinition = "TEXT")
     private String serviceExtra;
     
-    // ✅ CORRECCIÓN CLAVE: Ignorar la referencia de vuelta a la cabecera (Booking)
+    // ✅ CLAVE: Relación a la cabecera (ignorada para evitar recursión JSON)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "booking_id", nullable = false)
     @JsonIgnore 
