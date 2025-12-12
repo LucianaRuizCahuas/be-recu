@@ -10,9 +10,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import java.util.Optional;
 
-@CrossOrigin(origins = "*")
+
 @RestController
-@RequestMapping("/v1/api/customer")    // http://localhost:8086/v1/api/customer 
+@RequestMapping("/v1/api/customer")    ///http://localhost:8086/v1/api/customer 
 @Tag(name = "Customer API", description = "API for Customer management")
 public class CustomerRest {
 

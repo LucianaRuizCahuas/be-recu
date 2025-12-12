@@ -11,7 +11,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List; // Necesario para Listar
 import java.util.Optional; // Necesario para Buscar por ID
 
-@CrossOrigin(origins = "*")
+
 @RestController
 @RequestMapping("/v1/api/booking") 
 @Tag(name = "Booking API", description = "API para transacciones y gestión de reservas")

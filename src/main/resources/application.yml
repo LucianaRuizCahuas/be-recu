@@ -1,23 +1,19 @@
 server:
-  port: ${PORT:8086}  # Valor por defecto si PORT no está configurado
-  url: ${SERVER_URL:http://localhost:8086}  # Valor por defecto si SERVER_URL no está configurado
+  port: ${PORT:8086}
+  address: 0.0.0.0
 
 spring:
   datasource:
-    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=AngomaTours;encrypt=true;trustServerCertificate=true}  ## Cambiar "model" por tu base de datos
-    username: ${DB_USERNAME:sa}          ## Cambiar por tu usuario
-    password: ${DB_PASSWORD:YourStrongPassword!2024}  ## Cambiar por tu contraseña
-    driver-class-name: ${DB_DRIVER:com.microsoft.sqlserver.jdbc.SQLServerDriver}
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
   jpa:
     database-platform: org.hibernate.dialect.SQLServerDialect
     hibernate:
-      ddl-auto: validate  # Puede ser 'create', 'update', 'validate' o 'nnone'
-    show-sql: true        # true/false para ver las consultas SQL en consola
-  jackson:
-    # Añadir configuración de salida
-    serialization:
-      indent-output: true   # ✅ Activa el JSON bonito
-
+      ddl-auto: none
+    show-sql: true
 
 springdoc:
   api-docs:
@@ -25,8 +21,7 @@ springdoc:
     path: /api-docs
   swagger-ui:
     enabled: true
-    path: /swagger-ui.html # Ruta para acceder a Swagger UI: http://localhost:8086/swagger-ui.html
-
+    path: /swagger-ui.html
 
 #spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=model;encrypt=true;trustServerCertificate=true
 #spring.datasource.username=sa            

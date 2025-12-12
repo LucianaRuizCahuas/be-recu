@@ -10,7 +10,7 @@ import pe.edu.vallegrande.mybackend.service.TourPackageService;
 import java.util.List;
 import java.util.Optional;
 
-@CrossOrigin(origins = "*")        // ✅ Permitir conexión con Angular 
+
 @RestController
 @RequestMapping("/v1/api/tour-packages")        // ✅ http://localhost:8086/v1/api/tour-packages 
 @Tag(name = "Tour Packages API", description = "API for managing tour packages")
